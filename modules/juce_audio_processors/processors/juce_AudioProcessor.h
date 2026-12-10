@@ -81,6 +81,12 @@ protected:
     {
     }
 
+    template <size_t numLayouts>
+    AudioProcessor (const short (&channelLayoutList)[numLayouts][2])
+        : AudioProcessor (busesPropertiesFromLayoutArray (layoutListToArray (channelLayoutList)))
+    {
+    }
+
 public:
     //==============================================================================
     enum ProcessingPrecision
